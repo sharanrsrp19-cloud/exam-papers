@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Govt Exam Question Papers</title>
+<h1>Govt Exam Question Papers</h1>
+<input id="q" placeholder="Search exam, year, subject">
+<ul id="list"></ul>
+<script>
+let data = [];
+function show() {
+  const words = q.value.toLowerCase().split(" ");
+  list.replaceChildren(...data.filter(p => {
+    const text = (p.board + " " + p.title + " " + p.url).toLowerCase();
+    return words.every(w => text.includes(w));
+  }).slice(0, 200).map(p => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = p.url;
+    a.textContent = p.board + " - " + p.title;
+    li.append(a);
+    return li;
+  }));
+}
+fetch("papers.json").then(r => r.json()).then(d => { data = d; show(); });
+q.oninput = show;
+</script>
